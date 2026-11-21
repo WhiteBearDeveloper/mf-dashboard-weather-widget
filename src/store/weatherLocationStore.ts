@@ -14,7 +14,7 @@ export const useWeatherLocationStore = create<State & Action>()(
   persist(
     set => ({
       location: defaultCity,
-      updateLocation: location => set(() => ({ location })),
+      updateLocation: location => set({ location }),
     }),
     {
       name: "weather-storage",
