@@ -2,10 +2,11 @@ import { format, parseISO } from "date-fns";
 import type { DashboardWidgetProps } from "@whitebeardeveloper/contracts";
 import styles from "./WeatherWidget.module.scss";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { cities, useWeatherLocationStore } from "./store/weatherLocationStore";
+import { useWeatherLocationStore } from "./store/weatherLocationStore";
 import { SelectField } from "@whitebeardeveloper/ui";
 import { useWeatherQuery } from "./hooks/useWeatherQuery";
 import { WeatherForecast } from "./components/WeatherForecast";
+import { cities } from "./data/cities";
 
 const queryClient = new QueryClient();
 
