@@ -3,11 +3,13 @@ export type City = {
   label: string;
 };
 
+export const defaultCity: City = {
+  value: "Barnaul",
+  label: "Барнаул",
+};
+
 export const cities: City[] = [
-  {
-    value: "Barnaul",
-    label: "Барнаул",
-  },
+  defaultCity,
   {
     value: "Novosibirsk",
     label: "Новосибирск",
