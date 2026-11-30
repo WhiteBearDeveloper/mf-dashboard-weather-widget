@@ -3,7 +3,7 @@ import type { DashboardWidgetProps } from "@whitebeardeveloper/contracts";
 import styles from "./WeatherWidget.module.scss";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useWeatherLocationStore } from "./store/weatherLocationStore";
-import { SelectField } from "@whitebeardeveloper/ui";
+import { Button, SelectField } from "@whitebeardeveloper/ui";
 import { useWeatherQuery } from "./hooks/useWeatherQuery";
 import { WeatherForecast } from "./components/WeatherForecast";
 import { cities } from "./data/cities";
@@ -57,7 +57,9 @@ const WeatherContent = ({ date }: DashboardWidgetProps) => {
       {!isRefetchError && isError && (
         <>
           <div>Произошла ошибка, попробуйте, позже</div>
-          <button onClick={() => refetch()}>Запросить снова</button>
+          <Button className={styles.retryButton} onClick={() => refetch()}>
+            Запросить снова
+          </Button>
         </>
       )}
       {!!data ? (
